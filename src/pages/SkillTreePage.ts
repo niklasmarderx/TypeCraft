@@ -168,7 +168,7 @@ export class SkillTreePage {
           return `
           <div class="skill-tier">
             <div class="tier-header">
-              <span class="tier-badge tier-${tierNum}">${this.getTierName(tierNum as SkillTier)}</span>
+              <span class="tier-badge tier-${tierNum}">${this.getTierName(tierNum)}</span>
             </div>
             <div class="skills-grid">
               ${tierSkills.map(skill => this.renderSkillNode(skill, unlockedSkills, skillLevels)).join('')}

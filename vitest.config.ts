@@ -16,13 +16,13 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'src'),
-      '@core': resolve(__dirname, 'src/core'),
-      '@components': resolve(__dirname, 'src/components'),
-      '@services': resolve(__dirname, 'src/services'),
-      '@domain': resolve(__dirname, 'src/domain'),
-      '@data': resolve(__dirname, 'src/data'),
-      '@styles': resolve(__dirname, 'src/styles'),
+      '@': resolve(import.meta.dirname, 'src'),
+      '@core': resolve(import.meta.dirname, 'src/core'),
+      '@components': resolve(import.meta.dirname, 'src/components'),
+      '@services': resolve(import.meta.dirname, 'src/services'),
+      '@domain': resolve(import.meta.dirname, 'src/domain'),
+      '@data': resolve(import.meta.dirname, 'src/data'),
+      '@styles': resolve(import.meta.dirname, 'src/styles'),
     },
   },
 });
