@@ -5,7 +5,7 @@
 
 import { App } from './app/App';
 import { SettingsModal } from './components/settings/SettingsModal';
-import { EventBus, Store } from './core';
+import { EventBus, SettingsService, Store } from './core';
 import { ConfettiService, SoundService, ThemeService } from './services';
 
 // Global settings modal instance
@@ -17,8 +17,10 @@ registerServiceWorker();
 // Initialize application when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
   try {
-    // Initialize theme first (before app renders)
-    ThemeService.init();
+    // Initialize theme first (before app renders), seeding ThemeService from SettingsService
+    const { theme } = SettingsService.getSettings();
+    ThemeService.setMode(theme === 'auto' ? 'system' : theme);
+    ThemeService.init(); // still needed for applyAccessibilitySettings()
 
     const app = new App();
     app.init();
