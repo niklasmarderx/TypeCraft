@@ -376,7 +376,7 @@ export class QuizService {
 
       return {
         id: `sq-${Date.now()}-${index}`,
-        type: 'shortcut-multiple-choice' as QuizType,
+        type: 'shortcut-multiple-choice',
         question: `Welcher Shortcut führt diese Aktion aus?\n\n"${shortcut.description}"`,
         correctAnswer,
         options,
@@ -416,7 +416,7 @@ export class QuizService {
 
     return shuffled.map((command, index) => ({
       id: `cq-${Date.now()}-${index}`,
-      type: 'command-type' as QuizType,
+      type: 'command-type',
       question: `Tippe den Befehl für:\n\n"${command.description}"`,
       correctAnswer: command.command,
       hint: command.example,
@@ -481,7 +481,7 @@ export class QuizService {
 
       return {
         id: `rlq-${Date.now()}-${index}`,
-        type: 'reverse-lookup' as QuizType,
+        type: 'reverse-lookup',
         question: `Was macht dieser Shortcut?\n\n${shortcut.keys.join(' + ')}`,
         correctAnswer: shortcut.description,
         options,
@@ -513,7 +513,7 @@ export class QuizService {
     // Mark all as timed challenge
     return allQuestions.map(q => ({
       ...q,
-      type: 'timed-challenge' as QuizType,
+      type: 'timed-challenge',
       timeLimit: Math.floor(duration / allQuestions.length),
     }));
   }

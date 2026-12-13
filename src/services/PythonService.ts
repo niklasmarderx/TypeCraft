@@ -175,6 +175,7 @@ finally:
         if (output && !output.endsWith('\n')) {
           output += '\n';
         }
+        // eslint-disable-next-line @typescript-eslint/no-base-to-string
         output += String(returnValue);
       }
 

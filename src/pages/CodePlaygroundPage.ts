@@ -973,7 +973,7 @@ export class CodePlaygroundPage {
   ): { output: string; isCorrect: boolean } {
     try {
       // Create a sandboxed function
-      // eslint-disable-next-line @typescript-eslint/no-implied-eval
+
       const fn = new Function(`
         ${code}
         
@@ -1027,6 +1027,7 @@ export class CodePlaygroundPage {
         };
       }
 
+      // eslint-disable-next-line @typescript-eslint/no-base-to-string
       const output = String(result);
       const isCorrect = output === challenge.expectedOutput;
 
@@ -1153,6 +1154,7 @@ export class CodePlaygroundPage {
         };
       }
 
+      // eslint-disable-next-line @typescript-eslint/no-base-to-string
       const output = String(result.result);
       const isCorrect = output === challenge.expectedOutput;
 

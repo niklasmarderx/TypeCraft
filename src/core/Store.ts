@@ -121,11 +121,11 @@ class StoreImpl {
    * Subscribe to specific state slice changes
    */
   select<T>(selector: StateSelector<T>, callback: (value: T) => void): () => void {
-    if (!this.selectorListeners.has(selector as StateSelector<unknown>)) {
-      this.selectorListeners.set(selector as StateSelector<unknown>, new Set());
+    if (!this.selectorListeners.has(selector)) {
+      this.selectorListeners.set(selector, new Set());
     }
 
-    const callbacks = this.selectorListeners.get(selector as StateSelector<unknown>)!;
+    const callbacks = this.selectorListeners.get(selector)!;
     callbacks.add(callback as (value: unknown) => void);
 
     // Call immediately with current value
@@ -134,7 +134,7 @@ class StoreImpl {
     return () => {
       callbacks.delete(callback as (value: unknown) => void);
       if (callbacks.size === 0) {
-        this.selectorListeners.delete(selector as StateSelector<unknown>);
+        this.selectorListeners.delete(selector);
       }
     };
   }

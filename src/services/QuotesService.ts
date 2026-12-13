@@ -134,7 +134,7 @@ class QuotesServiceClass {
         author: data.author,
         source: 'quotable',
       };
-    } catch (error) {
+    } catch (_error) {
       // Fallback to local quotes
       return this.getRandomLocalQuote();
     }
@@ -160,7 +160,7 @@ class QuotesServiceClass {
         author: item.author,
         source: 'quotable' as const,
       }));
-    } catch (error) {
+    } catch (_error) {
       // Fallback to local quotes
       return this.getRandomLocalQuotes(count);
     }

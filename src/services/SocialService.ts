@@ -333,7 +333,7 @@ class SocialServiceClass {
         ...currentUser,
         ...data.user,
         id: currentUser.id, // Keep current ID
-      } as User;
+      };
 
       // Save to store and storage
       Store.updateUser(mergedUser);
