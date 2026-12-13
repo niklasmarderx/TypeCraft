@@ -4,6 +4,7 @@
  */
 
 import { Logger } from './Logger';
+import { ThemeService } from '../services/ThemeService';
 
 const logger = Logger.scope('SettingsService');
 
@@ -157,8 +158,10 @@ class SettingsServiceClass {
     if (theme === 'auto') {
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       root.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      ThemeService.setMode('system');
     } else {
       root.setAttribute('data-theme', theme);
+      ThemeService.setMode(theme);
     }
   }
 
